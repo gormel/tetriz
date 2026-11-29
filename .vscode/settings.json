@@ -5,7 +5,8 @@
     "Lua.runtime.version": "Lua 5.1",
     "Lua.workspace.library": [
         "~\\AppData\\Roaming\\Code\\User\\globalStorage\\astronachos.defold",
-        ".internal/lua-annotations"
+        ".internal/lua-annotations",
+        ".defold/assets"
     ],
     "Lua.diagnostics.libraryFiles": "Disable",
     "Lua.workspace.ignoreDir": [

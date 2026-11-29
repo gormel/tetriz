@@ -56,10 +56,12 @@ local function reset(self)
 	end
 
 	evolved.set(gpcmp.Score, gpcmp.SetScore, 0)
+	evolved.set(gpcmp.FigureRotationTickets, gpcmp.SetFigureRotationTickets, cfg.rotations.start_tickets)
 end
 
 function init(self)
 	broadcast.register(messages.RESTART)
+	broadcast.register(messages.ROTATE)
 
 	self.systems = {}
 	
@@ -83,10 +85,12 @@ function init(self)
 	}
 
 	evolved.set(gpcmp.Score, gpcmp.Score, 0)
+	evolved.set(gpcmp.FigureRotationTickets, gpcmp.FigureRotationTickets, cfg.rotations.start_tickets)
 end
 
 function final(self)
 	broadcast.unregister(messages.RESTART)
+	broadcast.unregister(messages.ROTATE)
 end
 
 function update(self, dt)
@@ -109,5 +113,7 @@ end
 function on_message(self, message_id, message, sender)
 	if message_id == messages.RESTART then
 		reset(self)
+	elseif message_id == messages.ROTATE then
+		evolved.set(self.figure_spawners[message.id], gpcmp.RotateFigure)
 	end
 end

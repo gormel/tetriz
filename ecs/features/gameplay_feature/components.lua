@@ -5,6 +5,7 @@ local components = {
     FigureSource = evolved.id(), --url
     FigureCfg = evolved.id(), --cfg
     RollFigure = evolved.id(),
+    RotateFigure = evolved.id(),
     SourceFigureCfg = evolved.id(), --cfg
     AttachFigure = evolved.id(), --{ cfg: cfg, factory: url }
     FigureView = evolved.id(), --go_id[]
@@ -24,6 +25,10 @@ local components = {
     AddScore = evolved.id(), --value
     SetScore = evolved.id(), --value
     AnimateTileDestroy = evolved.id(),
+    FigureRotationTickets = evolved.id(), --value
+    AddFigureFotationTicket = evolved.id(), --value
+    SetFigureRotationTickets = evolved.id(), --value
+    FigureRotationTicketScoreAccumulator = evolved.id(), --score: double
 }
 dbg.reg_components(components)
 return components

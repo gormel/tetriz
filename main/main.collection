@@ -11,7 +11,7 @@ instances {
   id: "logo_spawner"
   prototype: "/assets/prefabs/logo_spawner.go"
   position {
-    x: 334.0
+    x: 120.0
     y: 177.0
     z: 0.1
   }
@@ -20,7 +20,7 @@ instances {
   id: "logo_spawner1"
   prototype: "/assets/prefabs/logo_spawner.go"
   position {
-    x: 169.0
+    x: 320.0
     y: 177.0
     z: 0.1
   }
@@ -41,7 +41,7 @@ instances {
   id: "logo_spawner2"
   prototype: "/assets/prefabs/logo_spawner.go"
   position {
-    x: 499.0
+    x: 520.0
     y: 177.0
   }
 }
