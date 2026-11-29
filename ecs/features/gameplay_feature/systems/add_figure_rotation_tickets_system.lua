@@ -13,10 +13,14 @@ local function update(chunk, ety_list, ety_c, dt)
         
         local value = evolved.get(entity, cmp.FigureRotationTickets)
         local add_value = evolved.get(entity, cmp.AddFigureFotationTicket)
+        local new_value = math.min(value + add_value, cfg.rotations.max_tickets)
 
-        evolved.set(entity, cmp.FigureRotationTickets, value + add_value)
+        evolved.set(entity, cmp.FigureRotationTickets, new_value)
 
-        --todo: update ui
+        local delta = new_value - value
+        if delta > 0 then
+            --todo: update ui 
+        end
 
         evolved.remove(entity, cmp.AddFigureFotationTicket)
     end

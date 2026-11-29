@@ -242,6 +242,8 @@ return {
     },
     rotations = {
         start_tickets = 3,
+        max_tickets = 4,
+        score_to_new_ticket = 10000,
         rotation_paths = {
             { "L1", "L2", "L3", "L4" },
             { "F1", "F2", "F3", "F4" },

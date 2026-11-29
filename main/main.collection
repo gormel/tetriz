@@ -31,6 +31,7 @@ instances {
   position {
     x: 319.0
     y: 724.0
+    z: -0.6
   }
   scale3 {
     x: 1.5
@@ -43,6 +44,7 @@ instances {
   position {
     x: 520.0
     y: 177.0
+    z: 0.1
   }
 }
 scale_along_z: 0
@@ -110,6 +112,9 @@ embedded_instances {
   "\"\n"
   "}\n"
   ""
+  position {
+    z: -0.9
+  }
 }
 embedded_instances {
   id: "field_grid"

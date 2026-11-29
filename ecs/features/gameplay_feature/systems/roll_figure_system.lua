@@ -15,7 +15,11 @@ local function update(chunk, ety_list, ety_c, dt)
 
         local roll_cfg = cfg.figures[figure_idx];
         evolved.set(entity, cmp.SourceFigureCfg, roll_cfg)
-        evolved.set(entity, cmp.AttachFigure, { cfg = roll_cfg, factory = cfg.field.tile_factory })
+        evolved.set(entity, cmp.AttachFigure, {
+            cfg = roll_cfg,
+            factory = cfg.field.tile_factory,
+            center = true,
+        })
     end
 end
 

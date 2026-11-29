@@ -31,7 +31,11 @@ local function update(chunk, ety_list, ety_c, dt)
             for _, new_cfg in ipairs(cfg.figures) do
                 if new_cfg.id == new_id then
                     evolved.set(entity, cmp.SourceFigureCfg, new_cfg)
-                    evolved.set(entity, cmp.AttachFigure, { cfg = new_cfg, factory = cfg.field.tile_factory })
+                    evolved.set(entity, cmp.AttachFigure, {
+                        cfg = new_cfg,
+                        factory = cfg.field.tile_factory,
+                        center = true,
+                    })
                     break
                 end
             end
