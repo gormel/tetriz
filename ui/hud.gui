@@ -34,7 +34,7 @@ nodes {
     y: 1079.0
   }
   type: TYPE_BOX
-  texture: "ui/restart"
+  texture: "ui/restart_64x64"
   id: "refresh_btn"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO

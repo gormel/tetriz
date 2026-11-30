@@ -1,28 +1,25 @@
 images {
-  image: "/assets/textures/background.png"
-}
-images {
-  image: "/assets/textures/icon_180_1.png"
+  image: "/assets/textures/640x1136.png"
 }
 images {
   image: "/assets/app_icons/icon_180.png"
 }
 images {
-  image: "/assets/textures/tile.png"
+  image: "/assets/textures/tile_30x30.png"
 }
 images {
-  image: "/assets/textures/figure.png"
+  image: "/assets/textures/transparent_90x90.png"
 }
 images {
-  image: "/assets/textures/field_tile.png"
+  image: "/assets/textures/field_tile_alpha_30x30.png"
 }
 images {
-  image: "/assets/textures/field_bg.png"
+  image: "/assets/textures/field_bg_270x270.png"
 }
 images {
-  image: "/assets/textures/field_grid.png"
+  image: "/assets/textures/field_grid_270x270.png"
 }
 images {
-  image: "/assets/textures/spawner_bg.png"
+  image: "/assets/textures/spawner_bg_180x180.png"
 }
 extrude_borders: 2
