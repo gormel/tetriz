@@ -241,7 +241,7 @@ return {
         },
     },
     rotations = {
-        start_tickets = 3,
+        start_tickets = 1,
         max_tickets = 4,
         score_to_new_ticket = 10000,
         rotation_paths = {

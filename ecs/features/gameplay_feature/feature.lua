@@ -7,6 +7,7 @@ return {
         require("ecs.features.gameplay_feature.systems.create_field_system"),
         require("ecs.features.gameplay_feature.systems.init_field_system"),
         require("ecs.features.gameplay_feature.systems.clear_field_system"),
+        require("ecs.features.gameplay_feature.systems.process_figure_rotator_system"),
         require("ecs.features.gameplay_feature.systems.place_figure_system"),
         require("ecs.features.gameplay_feature.systems.remove_figure_system"),
         require("ecs.features.gameplay_feature.systems.target_tile_reset_system"),

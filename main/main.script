@@ -35,6 +35,16 @@ local function create_figure_spawner(path)
 	return ety
 end
 
+local function create_rotator(path)
+	local id = go.get_id(path)
+
+	local ety = evolved.id()
+	evolved.set(ety, gcmp.GameobjectLink, id)
+	evolved.set(ety, gpcmp.FigureRotator)
+	evolved.set(ety, gcmp.SetLayer, cfg.layers.FIELD_BG)
+	return ety
+end
+
 local function link_bg(path)
 	local bg_id = go.get_id(path)
 	local bg_ety = evolved.id()
@@ -62,7 +72,7 @@ end
 
 function init(self)
 	broadcast.register(messages.RESTART)
-	broadcast.register(messages.ROTATE)
+	broadcast.register(messages.SET_ROTATION_TICKETS)
 
 	self.systems = {}
 	
@@ -85,6 +95,8 @@ function init(self)
 		create_figure_spawner("/logo_spawner2"),
 	}
 
+	self.figure_rotator = create_rotator("/rotator")
+
 	evolved.set(gpcmp.Score, gpcmp.Score, 0)
 	evolved.set(gpcmp.Score, gpcmp.FigureRotationTicketScoreAccumulator, 0)
 	evolved.set(gpcmp.FigureRotationTickets, gpcmp.FigureRotationTickets, cfg.rotations.start_tickets)
@@ -92,7 +104,7 @@ end
 
 function final(self)
 	broadcast.unregister(messages.RESTART)
-	broadcast.unregister(messages.ROTATE)
+	broadcast.unregister(messages.SET_ROTATION_TICKETS)
 end
 
 function update(self, dt)
@@ -113,9 +125,15 @@ function on_input(self, action_id, action)
 end
 
 function on_message(self, message_id, message, sender)
-	if message_id == messages.RESTART then
+	if message_id == messages.SET_ROTATION_TICKETS then
+		local tickets = message.value
+		local tint_value = 1
+		if tickets < 1 then
+			tint_value = 0.5
+		end
+		go.set("/rotator#sprite", "tint.w", tint_value)
+		go.set("/rotator#count_text", "text", tostring(tickets))
+	elseif message_id == messages.RESTART then
 		reset(self)
-	elseif message_id == messages.ROTATE then
-		evolved.set(self.figure_spawners[message.id], gpcmp.RotateFigure)
 	end
 end

@@ -1,4 +1,6 @@
 local evolved = require "lib.evolved"
+local broadcast = require "ludobits.m.broadcast"
+local messages = require "cfg.messages"
 local cfg = require "cfg.cfg"
 local utils = require "cfg.utils"
 local cmp = require "ecs.features.gameplay_feature.components"
@@ -18,8 +20,8 @@ local function update(chunk, ety_list, ety_c, dt)
         evolved.set(entity, cmp.FigureRotationTickets, new_value)
 
         local delta = new_value - value
-        if delta > 0 then
-            --todo: update ui 
+        if delta ~= 0 then
+            broadcast.send(messages.SET_ROTATION_TICKETS, { value = new_value })
         end
 
         evolved.remove(entity, cmp.AddFigureFotationTicket)
