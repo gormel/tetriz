@@ -86,6 +86,7 @@ function init(self)
 	}
 
 	evolved.set(gpcmp.Score, gpcmp.Score, 0)
+	evolved.set(gpcmp.Score, gpcmp.FigureRotationTicketScoreAccumulator, 0)
 	evolved.set(gpcmp.FigureRotationTickets, gpcmp.FigureRotationTickets, cfg.rotations.start_tickets)
 end
 

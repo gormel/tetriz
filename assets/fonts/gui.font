@@ -1,5 +1,6 @@
-font: "/assets/fonts/Tetris.ttf"
+font: "/assets/fonts/Nunito-ExtraBold.ttf"
 material: "/builtins/fonts/font-vector.material"
+shadow_blur: 0
 characters: " !\"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
 styles {
   name: "default"
