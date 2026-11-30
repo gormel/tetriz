@@ -19,5 +19,7 @@ return {
         require("ecs.features.gameplay_feature.systems.animate_tile_destroy_system"),
         require("ecs.features.gameplay_feature.systems.add_figure_rotation_tickets_system"),
         require("ecs.features.gameplay_feature.systems.set_figure_rotation_tickets_system"),
+        require("ecs.features.gameplay_feature.systems.highlight_rotator_system"),
+        require("ecs.features.gameplay_feature.systems.jiggle_rotator_system"),
     }
 }

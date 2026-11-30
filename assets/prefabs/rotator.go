@@ -5,7 +5,7 @@ components {
 embedded_components {
   id: "sprite"
   type: "sprite"
-  data: "default_animation: \"rotate_brown_64x64\"\n"
+  data: "default_animation: \"brown_btn_bg_64x64\"\n"
   "material: \"/builtins/materials/sprite.material\"\n"
   "textures {\n"
   "  sampler: \"texture_sampler\"\n"
@@ -32,10 +32,39 @@ embedded_components {
   "}\n"
   "text: \"16\"\n"
   "font: \"/assets/fonts/scene_counter.font\"\n"
-  "material: \"/builtins/fonts/font-vector.material\"\n"
+  "material: \"/builtins/fonts/label-vector.material\"\n"
   ""
   position {
     x: 32.0
     y: -32.0
+    z: 0.1
+  }
+}
+embedded_components {
+  id: "highlight"
+  type: "sprite"
+  data: "default_animation: \"green_highlight_70x70\"\n"
+  "material: \"/builtins/materials/sprite.material\"\n"
+  "textures {\n"
+  "  sampler: \"texture_sampler\"\n"
+  "  texture: \"/main/main.atlas\"\n"
+  "}\n"
+  ""
+  position {
+    z: -0.1
+  }
+}
+embedded_components {
+  id: "icon"
+  type: "sprite"
+  data: "default_animation: \"rotate_icon_64x64\"\n"
+  "material: \"/builtins/materials/sprite.material\"\n"
+  "textures {\n"
+  "  sampler: \"texture_sampler\"\n"
+  "  texture: \"/main/main.atlas\"\n"
+  "}\n"
+  ""
+  position {
+    z: 0.05
   }
 }

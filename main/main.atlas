@@ -23,6 +23,15 @@ images {
   image: "/assets/textures/spawner_bg_180x180.png"
 }
 images {
-  image: "/assets/textures/rotate_brown_64x64.png"
+  image: "/assets/textures/green_highlight_70x70.png"
+}
+images {
+  image: "/assets/textures/rotate_icon_64x64.png"
+}
+images {
+  image: "/assets/textures/brown_btn_bg_128x64.png"
+}
+images {
+  image: "/assets/textures/brown_btn_bg_64x64.png"
 }
 extrude_borders: 2

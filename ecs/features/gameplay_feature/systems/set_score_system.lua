@@ -17,7 +17,7 @@ local function update(chunk, ety_list, ety_c, dt)
         evolved.set(entity, cmp.Score, new_value)
         evolved.remove(entity, cmp.SetScore)
 
-        broadcast.send(messages.SET_SCORE, { value = new_value, add_value = nil })
+        broadcast.send(messages.SET_SCORE, { value = new_value, delta = nil })
     end
 end
 

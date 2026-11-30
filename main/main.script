@@ -8,6 +8,12 @@ local dcmp = require("ecs.features.drag_feature.components")
 
 local cfg = require("cfg.cfg")
 
+local SCALE_HIDDEN = vmath.vector3(0, 0, 0)
+local SCALE_VISIBLE = vmath.vector3(1, 1, 1)
+local SCALE_DEFAULT = vmath.vector3(1, 1, 1)
+local SCALE_TEXT_JIGGLE = vmath.vector3(2, 2, 1)
+local SCALE_IMAGE_JIGGLE = vmath.vector3(1.1, 1.1, 1)
+
 local function use_feature(self, feature)
 	for _, system in ipairs(feature) do
 		local idx = #self.systems + 1
@@ -41,6 +47,8 @@ local function create_rotator(path)
 	local ety = evolved.id()
 	evolved.set(ety, gcmp.GameobjectLink, id)
 	evolved.set(ety, gpcmp.FigureRotator)
+	evolved.set(ety, gpcmp.FigureRotatorHighlighted)
+	evolved.set(ety, gpcmp.FigureRotatorJiggle)
 	evolved.set(ety, gcmp.SetLayer, cfg.layers.FIELD_BG)
 	return ety
 end
@@ -73,6 +81,8 @@ end
 function init(self)
 	broadcast.register(messages.RESTART)
 	broadcast.register(messages.SET_ROTATION_TICKETS)
+	broadcast.register(messages.SET_ROTATOR_HIGHLIGHTED)
+	broadcast.register(messages.SET_ROTATOR_JIGGLE)
 
 	self.systems = {}
 	
@@ -98,13 +108,17 @@ function init(self)
 	self.figure_rotator = create_rotator("/rotator")
 
 	evolved.set(gpcmp.Score, gpcmp.Score, 0)
+	evolved.set(gpcmp.Score, gpcmp.SetScore, 0)
 	evolved.set(gpcmp.Score, gpcmp.FigureRotationTicketScoreAccumulator, 0)
-	evolved.set(gpcmp.FigureRotationTickets, gpcmp.FigureRotationTickets, cfg.rotations.start_tickets)
+	evolved.set(gpcmp.FigureRotationTickets, gpcmp.FigureRotationTickets, 0)
+	evolved.set(gpcmp.FigureRotationTickets, gpcmp.SetFigureRotationTickets, cfg.rotations.start_tickets)
 end
 
 function final(self)
 	broadcast.unregister(messages.RESTART)
 	broadcast.unregister(messages.SET_ROTATION_TICKETS)
+	broadcast.unregister(messages.SET_ROTATOR_HIGHLIGHTED)
+	broadcast.unregister(messages.SET_ROTATOR_JIGGLE)
 end
 
 function update(self, dt)
@@ -125,14 +139,46 @@ function on_input(self, action_id, action)
 end
 
 function on_message(self, message_id, message, sender)
-	if message_id == messages.SET_ROTATION_TICKETS then
+	if message_id == messages.SET_ROTATOR_JIGGLE then
+		local state = message.state
+		
+		if state then
+			go.animate(
+				"/rotator#sprite",
+				"scale",
+				go.PLAYBACK_LOOP_PINGPONG,
+				SCALE_IMAGE_JIGGLE,
+				go.EASING_LINEAR,
+				0.5)
+		else
+			go.cancel_animations("/rotator#sprite", "scale")
+			go.set("/rotator#sprite", "scale", SCALE_DEFAULT)
+		end
+	elseif message_id == messages.SET_ROTATOR_HIGHLIGHTED then
+		local state = message.state
+		local scale = SCALE_HIDDEN
+		if state then
+			scale = SCALE_VISIBLE
+		end
+		go.set("/rotator#highlight", "scale", scale)
+	elseif message_id == messages.SET_ROTATION_TICKETS then
 		local tickets = message.value
 		local tint_value = 1
 		if tickets < 1 then
 			tint_value = 0.5
 		end
 		go.set("/rotator#sprite", "tint.w", tint_value)
-		go.set("/rotator#count_text", "text", tostring(tickets))
+		label.set_text("/rotator#count_text", tostring(tickets))
+
+		if message.delta ~= 0 then
+			go.animate(
+				"/rotator#count_text",
+				"scale",
+				go.PLAYBACK_ONCE_PINGPONG,
+				SCALE_TEXT_JIGGLE,
+				go.EASING_INEXPO,
+				0.2)
+		end
 	elseif message_id == messages.RESTART then
 		reset(self)
 	end

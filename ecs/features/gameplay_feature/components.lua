@@ -30,6 +30,8 @@ local components = {
     SetFigureRotationTickets = evolved.id(), --value
     FigureRotationTicketScoreAccumulator = evolved.id(), --score: double
     FigureRotator = evolved.id(),
+    FigureRotatorHighlighted = evolved.id(),
+    FigureRotatorJiggle = evolved.id(),
 }
 dbg.reg_components(components)
 return components

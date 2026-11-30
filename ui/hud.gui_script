@@ -35,7 +35,7 @@ function on_message(self, message_id, message, sender)
 		self.score_text:set_text("Score: "..message.value)
 		if message.add_value then
 			local clone_node = gui.clone(self.score_text:get_node(SCHEME.SCORE_TEXT))
-			gui.set_text(clone_node, "+"..message.add_value)
+			gui.set_text(clone_node, "+"..message.delta)
 			local clone_pos = gui.get_position(clone_node)
 			gui.set_color(clone_node, vmath.vector3(0, 1, 0))
 			gui.animate(clone_node, "position.y", clone_pos.y + 100, gui.EASING_INQUAD, 1, 0, function(self, node)

@@ -32,7 +32,7 @@ local function update(chunk, ety_list, ety_c, dt)
         evolved.set(entity, cmp.FigureRotationTicketScoreAccumulator, accumulated)
 
         evolved.remove(entity, cmp.AddScore)
-        broadcast.send(messages.SET_SCORE, { value = value + add_value, add_value = add_value })
+        broadcast.send(messages.SET_SCORE, { value = value + add_value, delta = add_value })
     end
 end
 

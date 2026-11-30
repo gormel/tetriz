@@ -19,6 +19,8 @@ local function update(chunk, ety_list, ety_c, dt)
             evolved.set(tile.body, gocmp.SetLayer, cfg.layers.DISABLED)
             evolved.remove(tile_entity, cmp.FieldTileBusy)
         end
+
+        evolved.remove(entity, cmp.ClearField)
     end
 end
 

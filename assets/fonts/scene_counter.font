@@ -1,5 +1,5 @@
 font: "/builtins/fonts/vera_mo_bd.ttf"
-material: "/builtins/fonts/font-vector.material"
+material: "/builtins/fonts/label-vector.material"
 size: 5
 outline_alpha: 1.0
 outline_width: 3.0

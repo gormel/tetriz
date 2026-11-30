@@ -30,14 +30,30 @@ nodes {
 }
 nodes {
   position {
-    x: 62.0
-    y: 1079.0
+    x: 100.0
+    y: 1080.0
   }
   type: TYPE_BOX
-  texture: "ui/restart_64x64"
+  texture: "ui/brown_btn_bg_128x64"
   id: "refresh_btn"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 100.0
+    y: 1080.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "Restart"
+  font: "hud"
+  id: "restart_txt"
+  inherit_alpha: true
+  font_size: 22.0
 }
 material: "/builtins/materials/gui.material"
 adjust_reference: ADJUST_REFERENCE_PARENT
