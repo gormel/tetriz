@@ -168,7 +168,7 @@ function on_message(self, message_id, message, sender)
 			tint_value = 0.5
 		end
 		go.set("/rotator#sprite", "tint.w", tint_value)
-		label.set_text("/rotator#count_text", tostring(tickets))
+		go.set("/rotator#count_text", "text", tostring(tickets))
 
 		if message.delta ~= 0 then
 			go.animate(
