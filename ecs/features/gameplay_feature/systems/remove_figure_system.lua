@@ -8,6 +8,7 @@ local cmp = require "ecs.features.gameplay_feature.components"
 local filter = evolved.builder()
     :include(ddcmp.DragComplete)
     :include(cmp.FigureCfg)
+    :include(cmp.FigureCursor)
     :include(gocmp.GameobjectId)
 
 local function update(chunk, ety_list, ety_c, dt)
@@ -17,10 +18,15 @@ local function update(chunk, ety_list, ety_c, dt)
             local placing = evolved.get(cmp.PlacingFigure, cmp.PlacingFigure)
             evolved.set(placing.placeholder, ccmp.Destroy, true);
         end
-        
-        evolved.set(entity, ccmp.Destroy, true)
 
-        evolved.remove(cmp.PlacingFigure, cmp.PlacingFigure)
+        if evolved.has(cmp.TargetTile, cmp.TargetTile) and evolved.has(cmp.PlacingFigure, cmp.PlacingFigure) then
+            local tile = evolved.get(cmp.TargetTile, cmp.TargetTile)
+            local placing = evolved.get(cmp.PlacingFigure, cmp.PlacingFigure)
+            evolved.set(entity, cmp.ApplyFigureCursor, { tile = tile, figure = placing.figure })
+        else
+            evolved.set(entity, ccmp.Destroy, true)
+            evolved.remove(cmp.PlacingFigure, cmp.PlacingFigure)
+        end
     end
 end
 

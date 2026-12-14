@@ -35,6 +35,7 @@ local function update(chunk, ety_list, ety_c, dt)
             evolved.set(in_drag, dcmp.Draggable, true)
             evolved.set(in_drag, cmp.AttachFigure, { cfg = figure_cfg, factory = cfg.field.tile_factory })
             evolved.set(in_drag, cmp.FigureSourceRef, entity)
+            evolved.set(in_drag, cmp.FigureCursor, true)
 
             local placeholder = evolved.id()
             evolved.set(placeholder, gocmp.SetLayer, cfg.layers.DISABLED)
