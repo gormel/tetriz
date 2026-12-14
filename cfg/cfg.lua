@@ -40,47 +40,47 @@ return {
     figures = {
         {
             id = "L1",
-            weight = 1,
+            weight = 0.25,
             points = {
-                { x = 0, y = -1 },
-                { x = 0, y = 0 },
                 { x = 0, y = 1 },
-                { x = 1, y = 1 },
-            },
-        },
-        {
-            id = "L2",
-            weight = 1,
-            points = {
-                { x = -1, y = 0 },
                 { x = 0, y = 0 },
-                { x = 1, y = 0 },
-                { x = 1, y = 1 },
-            },
-        },
-        {
-            id = "L3",
-            weight = 1,
-            points = {
-                { x = -1, y = -1 },
                 { x = 0, y = -1 },
-                { x = 0, y = 0 },
-                { x = 0, y = 1 },
-            },
-        },
-        {
-            id = "L4",
-            weight = 1,
-            points = {
-                { x = -1, y = 0 },
-                { x = 0, y = 0 },
-                { x = 1, y = 0 },
                 { x = 1, y = -1 },
             },
         },
         {
+            id = "L2",
+            weight = 0.25,
+            points = {
+                { x = -1, y = 0 },
+                { x = 0, y = 0 },
+                { x = 1, y = 0 },
+                { x = -1, y = -1 },
+            },
+        },
+        {
+            id = "L3",
+            weight = 0.25,
+            points = {
+                { x = -1, y = 1 },
+                { x = 0, y = 1 },
+                { x = 0, y = 0 },
+                { x = 0, y = -1 },
+            },
+        },
+        {
+            id = "L4",
+            weight = 0.25,
+            points = {
+                { x = -1, y = 0 },
+                { x = 0, y = 0 },
+                { x = 1, y = 0 },
+                { x = 1, y = 1 },
+            },
+        },
+        {
             id = "I1",
-            weight = 1,
+            weight = 0.5,
             points = {
                 { x = -1, y = 0 },
                 { x = 0, y = 0 },
@@ -90,7 +90,7 @@ return {
         },
         {
             id = "I2",
-            weight = 1,
+            weight = 0.5,
             points = {
                 { x = 0, y = -1 },
                 { x = 0, y = 0 },
@@ -100,19 +100,19 @@ return {
         },
         {
             id = "F1",
-            weight = 1,
+            weight = 0.25,
             points = {
-                { x = 0, y = -1 },
-                { x = 0, y = 0 },
                 { x = 0, y = 1 },
-                { x = -1, y = 1 },
+                { x = 0, y = 0 },
+                { x = -1, y = -1 },
+                { x = 0, y = -1 },
             },
         },
         {
             id = "F2",
-            weight = 1,
+            weight = 0.25,
             points = {
-                { x = -1, y = -1 },
+                { x = -1, y = 1 },
                 { x = -1, y = 0 },
                 { x = 0, y = 0 },
                 { x = 1, y = 0 },
@@ -120,27 +120,27 @@ return {
         },
         {
             id = "F3",
-            weight = 1,
+            weight = 0.25,
             points = {
-                { x = 0, y = -1 },
-                { x = 1, y = -1 },
-                { x = 0, y = 0 },
                 { x = 0, y = 1 },
+                { x = 1, y = 1 },
+                { x = 0, y = 0 },
+                { x = 0, y = -1 },
             },
         },
         {
             id = "F4",
-            weight = 1,
+            weight = 0.25,
             points = {
                 { x = -1, y = 0 },
                 { x = 0, y = 0 },
                 { x = 1, y = 0 },
-                { x = 1, y = 1 },
+                { x = 1, y = -1 },
             },
         },
         {
             id = "Z1",
-            weight = 1,
+            weight = 0.5,
             points = {
                 { x = -1, y = 0 },
                 { x = 0, y = 0 },
@@ -150,7 +150,7 @@ return {
         },
         {
             id = "Z2",
-            weight = 1,
+            weight = 0.5,
             points = {
                 { x = 0, y = -1 },
                 { x = 0, y = 0 },
@@ -160,7 +160,7 @@ return {
         },
         {
             id = "S1",
-            weight = 1,
+            weight = 0.5,
             points = {
                 { x = 0, y = 0 },
                 { x = 1, y = 0 },
@@ -170,7 +170,7 @@ return {
         },
         {
             id = "S2",
-            weight = 1,
+            weight = 0.5,
             points = {
                 { x = -1, y = -1 },
                 { x = -1, y = 0 },
@@ -180,7 +180,7 @@ return {
         },
         {
             id = "/1",
-            weight = 1,
+            weight = 0.5,
             points = {
                 { x = 1, y = -1 },
                 { x = 0, y = 0 },
@@ -190,7 +190,7 @@ return {
         },
         {
             id = "/2",
-            weight = 1,
+            weight = 0.5,
             points = {
                 { x = -2, y = -2 },
                 { x = -1, y = -1 },
@@ -210,7 +210,7 @@ return {
         },
         {
             id = "T1",
-            weight = 1,
+            weight = 0.25,
             points = {
                 { x = -1, y = 0 },
                 { x = 0, y = 0 },
@@ -220,38 +220,38 @@ return {
         },
         {
             id = "T2",
-            weight = 1,
+            weight = 0.25,
             points = {
-                { x = 0, y = -1 },
-                { x = -1, y = 0 },
-                { x = 0, y = 0 },
                 { x = 0, y = 1 },
+                { x = 0, y = 0 },
+                { x = 1, y = 0 },
+                { x = 0, y = -1 },
             },
         },
         {
             id = "T3",
-            weight = 1,
+            weight = 0.25,
             points = {
-                { x = 0, y = -1 },
                 { x = -1, y = 0 },
                 { x = 0, y = 0 },
                 { x = 1, y = 0 },
+                { x = 0, y = -1 },
             },
         },
         {
             id = "T4",
-            weight = 1,
+            weight = 0.25,
             points = {
-                { x = 0, y = -1 },
-                { x = 0, y = 0 },
-                { x = 1, y = 0 },
                 { x = 0, y = 1 },
+                { x = -1, y = 0 },
+                { x = 0, y = 0 },
+                { x = 0, y = -1 },
             },
         },
     },
     rotations = {
-        start_tickets = 3,
-        max_tickets = 5,
+        start_tickets = 300,
+        max_tickets = 500,
         score_to_new_ticket = 10000,
         rotation_paths = {
             { "L1", "L2", "L3", "L4" },

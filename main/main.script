@@ -42,12 +42,12 @@ local function create_figure_spawner(spawner_cfg)
 	return ety
 end
 
-local function create_rotator(path)
+local function create_rotator(path, clockwise)
 	local id = go.get_id(path)
 
 	local ety = evolved.id()
 	evolved.set(ety, gcmp.GameobjectLink, id)
-	evolved.set(ety, gpcmp.FigureRotator)
+	evolved.set(ety, gpcmp.FigureRotator, { clockwise = clockwise })
 	evolved.set(ety, gpcmp.FigureRotatorHighlighted)
 	evolved.set(ety, gpcmp.FigureRotatorJiggle)
 	evolved.set(ety, gcmp.SetLayer, cfg.layers.FIELD_BG)
@@ -107,8 +107,8 @@ function init(self)
 	end
 
 	self.figure_rotators = {
-		create_rotator("/rotator_right"),
-		create_rotator("/rotator_left"),
+		create_rotator("/rotator_right", true),
+		create_rotator("/rotator_left", false),
 	}
 
 	evolved.set(gpcmp.Score, gpcmp.Score, 0)

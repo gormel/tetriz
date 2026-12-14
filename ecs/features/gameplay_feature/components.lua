@@ -6,7 +6,7 @@ local components = {
     FigureSpawnerCfg = evolved.id(), --cfg
     FigureCfg = evolved.id(), --cfg
     RollFigure = evolved.id(),
-    RotateFigure = evolved.id(),
+    RotateFigure = evolved.id(), --{ clockwise: bool }
     SourceFigureCfg = evolved.id(), --cfg
     AttachFigure = evolved.id(), --{ cfg: cfg, factory: url, center: bool }
     FigureView = evolved.id(), --go_id[]
@@ -33,7 +33,7 @@ local components = {
     AddFigureFotationTicket = evolved.id(), --value
     SetFigureRotationTickets = evolved.id(), --value
     FigureRotationTicketScoreAccumulator = evolved.id(), --score: double
-    FigureRotator = evolved.id(),
+    FigureRotator = evolved.id(), --{ clockwise: bool }
     FigureRotatorHighlighted = evolved.id(),
     FigureRotatorJiggle = evolved.id(),
 }

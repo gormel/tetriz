@@ -20,7 +20,8 @@ local function update(chunk, ety_list, ety_c, dt)
 
                 if evolved.has(figure.figure, cmp.FigureSourceRef) then
                     local source_ety = evolved.get(figure.figure, cmp.FigureSourceRef)
-                    evolved.set(source_ety, cmp.RotateFigure)
+                    local rotator = evolved.get(entity, cmp.FigureRotator)
+                    evolved.set(source_ety, cmp.RotateFigure, { clockwise = rotator.clockwise })
 
                     evolved.set(cmp.FigureRotationTickets, cmp.AddFigureFotationTicket, -1)
                 end
