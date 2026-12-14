@@ -30,12 +30,13 @@ local function create_field(path)
 	return ety
 end
 
-local function create_figure_spawner(path)
-	local id = go.get_id(path)
+local function create_figure_spawner(spawner_cfg)
+	local id = go.get_id(spawner_cfg.url)
 
 	local ety = evolved.id()
 	evolved.set(ety, gcmp.GameobjectLink, id)
-	evolved.set(ety, gpcmp.FigureSource, msg.url("/root#figure_factory"))
+	evolved.set(ety, gpcmp.FigureSpawner, msg.url("/root#figure_factory"))
+	evolved.set(ety, gpcmp.FigureSpawnerCfg, spawner_cfg)
 	evolved.set(ety, gpcmp.RollFigure, true)
 
 	return ety
@@ -99,13 +100,16 @@ function init(self)
 
 	self.field_entity = create_field("/field")
 
-	self.figure_spawners = {
-		create_figure_spawner("/logo_spawner"),
-		create_figure_spawner("/logo_spawner1"),
-		create_figure_spawner("/logo_spawner2"),
-	}
+	self.figure_spawners = {}
+	for _, spawner_cfg in ipairs(cfg.spawners) do
+		local spawner = create_figure_spawner(spawner_cfg)
+		table.insert(self.figure_spawners, spawner)
+	end
 
-	self.figure_rotator = create_rotator("/rotator")
+	self.figure_rotators = {
+		create_rotator("/rotator_right"),
+		create_rotator("/rotator_left"),
+	}
 
 	evolved.set(gpcmp.Score, gpcmp.Score, 0)
 	evolved.set(gpcmp.Score, gpcmp.SetScore, 0)
@@ -141,43 +145,56 @@ end
 function on_message(self, message_id, message, sender)
 	if message_id == messages.SET_ROTATOR_JIGGLE then
 		local state = message.state
+		local id = message.id
+		local rotator_sprite = msg.url(nil, id, "sprite")
 		
 		if state then
 			go.animate(
-				"/rotator#sprite",
+				rotator_sprite,
 				"scale",
 				go.PLAYBACK_LOOP_PINGPONG,
 				SCALE_IMAGE_JIGGLE,
 				go.EASING_LINEAR,
 				0.5)
 		else
-			go.cancel_animations("/rotator#sprite", "scale")
-			go.set("/rotator#sprite", "scale", SCALE_DEFAULT)
+			go.cancel_animations(rotator_sprite, "scale")
+			go.set(rotator_sprite, "scale", SCALE_DEFAULT)
 		end
 	elseif message_id == messages.SET_ROTATOR_HIGHLIGHTED then
 		local state = message.state
+		local id = message.id
+		local rotator_sprite = msg.url(nil, id, "highlight")
 		local scale = SCALE_HIDDEN
 		if state then
 			scale = SCALE_VISIBLE
 		end
-		go.set("/rotator#highlight", "scale", scale)
+		go.set(rotator_sprite, "scale", scale)
 	elseif message_id == messages.SET_ROTATION_TICKETS then
 		local tickets = message.value
 		local tint_value = 1
 		if tickets < 1 then
 			tint_value = 0.5
 		end
-		go.set("/rotator#sprite", "tint.w", tint_value)
-		go.set("/rotator#count_text", "text", tostring(tickets))
 
-		if message.delta ~= 0 then
-			go.animate(
-				"/rotator#count_text",
-				"scale",
-				go.PLAYBACK_ONCE_PINGPONG,
-				SCALE_TEXT_JIGGLE,
-				go.EASING_INEXPO,
-				0.2)
+		for _, rotator_entity in ipairs(self.figure_rotators) do
+			if evolved.has(rotator_entity, gcmp.GameobjectId) then
+				local id = evolved.get(rotator_entity, gcmp.GameobjectId)
+				local sprite = msg.url(nil, id, "sprite")
+				local count_text = msg.url(nil, id, "count_text")
+				
+				go.set(sprite, "tint.w", tint_value)
+				go.set(count_text, "text", tostring(tickets))
+				
+				if message.delta ~= 0 then
+					go.animate(
+						count_text,
+						"scale",
+						go.PLAYBACK_ONCE_PINGPONG,
+						SCALE_TEXT_JIGGLE,
+						go.EASING_INEXPO,
+						0.2)
+				end
+			end
 		end
 	elseif message_id == messages.RESTART then
 		reset(self)

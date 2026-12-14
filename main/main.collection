@@ -44,6 +44,7 @@ instances {
   scale3 {
     x: 1.5
     y: 1.5
+    z: 1.5
   }
 }
 instances {
@@ -56,12 +57,20 @@ instances {
   }
 }
 instances {
-  id: "rotator"
-  prototype: "/assets/prefabs/rotator.go"
+  id: "rotator_right"
+  prototype: "/assets/prefabs/rotator_right.go"
   position {
     x: 518.0
     y: 398.0
     z: 0.1
+  }
+}
+instances {
+  id: "rotator_left"
+  prototype: "/assets/prefabs/rotator_left.go"
+  position {
+    x: 110.0
+    y: 398.0
   }
 }
 scale_along_z: 0

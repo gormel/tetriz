@@ -2,7 +2,8 @@ local evolved = require("lib.evolved")
 local dbg = require "dbg.dbg"
 
 local components = {
-    FigureSource = evolved.id(), --url
+    FigureSpawner = evolved.id(), --url
+    FigureSpawnerCfg = evolved.id(), --cfg
     FigureCfg = evolved.id(), --cfg
     RollFigure = evolved.id(),
     RotateFigure = evolved.id(),
@@ -20,6 +21,7 @@ local components = {
     FieldTileBody = evolved.id(), --ety (tile)
     PlacingFigure = evolved.id(), --{ figure: ety, placeholder: ety }; singletone
     FigureCursor = evolved.id(),
+    FigureCursorTarget = evolved.id(),
     ApplyFigureCursor = evolved.id(), --ety (tile)
     TargetTile = evolved.id(), --ety; singletone
     TryCollapseField = evolved.id(),

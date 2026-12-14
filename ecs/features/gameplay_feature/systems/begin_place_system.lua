@@ -8,7 +8,8 @@ local cmp = require "ecs.features.gameplay_feature.components"
 
 
 local filter = evolved.builder()
-    :include(cmp.FigureSource)
+    :include(cmp.FigureSpawner)
+    :include(cmp.FigureSpawnerCfg)
     :include(cmp.SourceFigureCfg)
     :include(gcmp.GameobjectId)
     :include(icmp.InputPress)
@@ -18,20 +19,18 @@ local function update(chunk, ety_list, ety_c, dt)
     for i = ety_c, 1, -1 do
         local entity = ety_list[i]
         evolved.remove(entity, icmp.InputPress)
-        local url = evolved.get(entity, cmp.FigureSource)
+        local url = evolved.get(entity, cmp.FigureSpawner)
         local figure_cfg = evolved.get(entity, cmp.SourceFigureCfg)
 
         local id = evolved.get(entity, gcmp.GameobjectId)
         if go.exists(id) then
+            local spawner_cfg = evolved.get(entity, cmp.FigureSpawnerCfg)
             local pos = go.get_position(id)
-            local ipos = evolved.get(entity, icmp.InputPosition)
-            local dx = pos.x - ipos.x
-            local dy = pos.y - ipos.y
 
             local in_drag = evolved.id()
             evolved.set(in_drag, gcmp.GameobjectCreate, { url = url, position = pos })
             evolved.set(in_drag, gocmp.SetLayer, cfg.layers.PLACING_TILE)
-            evolved.set(in_drag, dcmp.BeginDrag, { dx = dx, dy = dy, dz = pos.z })
+            evolved.set(in_drag, dcmp.BeginDrag, { dx = spawner_cfg.cursor_offset.x, dy = spawner_cfg.cursor_offset.y, dz = pos.z })
             evolved.set(in_drag, dcmp.Draggable, true)
             evolved.set(in_drag, cmp.AttachFigure, { cfg = figure_cfg, factory = cfg.field.tile_factory })
             evolved.set(in_drag, cmp.FigureSourceRef, entity)

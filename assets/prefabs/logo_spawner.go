@@ -2,6 +2,10 @@ components {
   id: "input"
   component: "/input/input.script"
 }
+components {
+  id: "entity_link"
+  component: "/main/entity_link.script"
+}
 embedded_components {
   id: "sprite"
   type: "sprite"

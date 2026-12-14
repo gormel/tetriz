@@ -16,9 +16,18 @@ return {
         size = { x = 30, y = 30 },
     },
     spawners = {
-        { url = "/logo_spawner" },
-        { url = "/logo_spawner1" },
-        { url = "/logo_spawner2" },
+        {
+            url = "/logo_spawner",
+            cursor_offset = { x = 0, y = 90 },
+        },
+        {
+            url = "/logo_spawner1",
+            cursor_offset = { x = 0, y = 90 },
+        },
+        {
+            url = "/logo_spawner2",
+            cursor_offset = { x = 0, y = 90 },
+        },
     },
     field = {
         url = "/field",

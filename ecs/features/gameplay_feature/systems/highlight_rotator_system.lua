@@ -3,11 +3,13 @@ local cfg = require "cfg.cfg"
 local utils = require "cfg.utils"
 local messages = require "cfg.messages"
 local broadcast = require "ludobits.m.broadcast"
+local gocmp = require "ecs.features.gameobject_feature.components"
 local icmp = require "ecs.features.input_feature.components"
 local cmp = require "ecs.features.gameplay_feature.components"
 
 local filter = evolved.builder()
     :include(cmp.FigureRotator)
+    :include(gocmp.GameobjectId)
 
 local function update(chunk, ety_list, ety_c, dt)
     for i = ety_c, 1, -1 do
@@ -15,13 +17,14 @@ local function update(chunk, ety_list, ety_c, dt)
         
         local highlited = false
         if evolved.has(cmp.PlacingFigure, cmp.PlacingFigure) then
-            if evolved.has(entity, icmp.InputOver) then
+            if evolved.has(entity, cmp.FigureCursorTarget) then
                 highlited = true
             end
         end
 
         if highlited ~= evolved.has(entity, cmp.FigureRotatorHighlighted) then
-            broadcast.send(messages.SET_ROTATOR_HIGHLIGHTED, { state = highlited })
+            local id = evolved.get(entity, gocmp.GameobjectId)
+            broadcast.send(messages.SET_ROTATOR_HIGHLIGHTED, { state = highlited, id = id })
         end
 
         if highlited then

@@ -5,7 +5,7 @@ local broadcast = require "ludobits.m.broadcast"
 local messages = require "cfg.messages"
 
 go.property("mask_sprite", msg.url("#sprite"))
-go.property("entity", 0)
+go.property("link_script", msg.url("#entity_link"))
 
 function init(self)
 	broadcast.register(messages.GAME_INPUT)
@@ -17,6 +17,7 @@ end
 ---@param sender url
 function on_message(self, message_id, message, sender)
 	if message_id == messages.GAME_INPUT then
+		self.entity = self.entity or go.get(self.link_script, "entity")
 		if not self.entity or not evolved.alive(self.entity) then
 			return
 		end

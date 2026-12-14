@@ -12,6 +12,10 @@ local function update(chunk, ety_list, ety_c, dt)
         evolved.remove(ety, cmp.GameobjectCreate)
 
         local id = factory.create(create.url, create.position, nil, nil, create.scale)
+        if create.scale then
+            go.set_scale(create.scale, id)
+        end
+
         if create.parent_id then
             go.set_parent(id, create.parent_id, false)
         end

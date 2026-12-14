@@ -6,8 +6,8 @@ local cmp = require "ecs.features.gameplay_feature.components"
 
 local filter = evolved.builder()
     :include(cmp.FigureRotator)
+    :include(cmp.FigureCursorTarget)
     :include(icmp.InputRelease)
-    :include(icmp.InputOver)
 
 local function update(chunk, ety_list, ety_c, dt)
     for i = ety_c, 1, -1 do

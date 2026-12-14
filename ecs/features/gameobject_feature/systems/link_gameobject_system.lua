@@ -11,7 +11,7 @@ local function update(chunk, ety_list, ety_c, dt)
         
         if go.exists(id) then
             evolved.set(entity, cmp.GameobjectId, id)
-            pcall(go.set, msg.url(nil, id, "input"), "entity", entity)
+            pcall(go.set, msg.url(nil, id, "entity_link"), "entity", entity)
         end
 
         evolved.remove(entity, cmp.GameobjectLink)

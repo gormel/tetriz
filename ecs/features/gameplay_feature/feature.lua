@@ -10,6 +10,8 @@ return {
         require("ecs.features.gameplay_feature.systems.process_figure_rotator_system"),
         require("ecs.features.gameplay_feature.systems.place_figure_system"),
         require("ecs.features.gameplay_feature.systems.remove_figure_system"),
+        require("ecs.features.gameplay_feature.systems.cursor_target_reset_system"),
+        require("ecs.features.gameplay_feature.systems.cursor_target_system"),
         require("ecs.features.gameplay_feature.systems.target_tile_reset_system"),
         require("ecs.features.gameplay_feature.systems.target_tile_system"),
         require("ecs.features.gameplay_feature.systems.place_placeholder_system"),

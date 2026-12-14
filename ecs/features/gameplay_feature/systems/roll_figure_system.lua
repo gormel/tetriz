@@ -3,7 +3,7 @@ local cfg = require "cfg.cfg"
 local cmp = require "ecs.features.gameplay_feature.components"
 
 local filter = evolved.builder()
-    :include(cmp.FigureSource)
+    :include(cmp.FigureSpawner)
     :include(cmp.RollFigure)
 
 local function update(chunk, ety_list, ety_c, dt)
