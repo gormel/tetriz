@@ -18,15 +18,15 @@ return {
     spawners = {
         {
             url = "/logo_spawner",
-            cursor_offset = { x = 0, y = 90 },
+            cursor_offset = { x = 0, y = 180 },
         },
         {
             url = "/logo_spawner1",
-            cursor_offset = { x = 0, y = 90 },
+            cursor_offset = { x = 0, y = 180 },
         },
         {
             url = "/logo_spawner2",
-            cursor_offset = { x = 0, y = 90 },
+            cursor_offset = { x = 0, y = 180 },
         },
     },
     field = {
