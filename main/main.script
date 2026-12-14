@@ -80,6 +80,7 @@ local function reset(self)
 end
 
 function init(self)
+	math.randomseed(os.time())
 	broadcast.register(messages.RESTART)
 	broadcast.register(messages.SET_ROTATION_TICKETS)
 	broadcast.register(messages.SET_ROTATOR_HIGHLIGHTED)
