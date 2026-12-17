@@ -36,7 +36,6 @@ nodes {
   id: "score_list"
   inherit_alpha: true
   alpha: 0.0
-  size_mode: SIZE_MODE_AUTO
 }
 nodes {
   position {
@@ -52,7 +51,6 @@ nodes {
   parent: "score_list"
   inherit_alpha: true
   alpha: 0.0
-  size_mode: SIZE_MODE_AUTO
 }
 nodes {
   size {
@@ -64,7 +62,6 @@ nodes {
   pivot: PIVOT_N
   parent: "score_list_scroll"
   alpha: 0.0
-  size_mode: SIZE_MODE_AUTO
   enabled: false
 }
 nodes {
