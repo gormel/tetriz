@@ -34,7 +34,6 @@ local function update(chunk, ety_list, ety_c, dt)
         end
 
         if new_id ~= nil then
-            print("++++rot", now_cfg.id, "->", new_id)
             for _, new_cfg in ipairs(cfg.figures) do
                 if new_cfg.id == new_id then
                     evolved.set(entity, cmp.SourceFigureCfg, new_cfg)
