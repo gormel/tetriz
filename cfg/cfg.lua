@@ -16,18 +16,9 @@ return {
         size = { x = 30, y = 30 },
     },
     spawners = {
-        {
-            url = "/logo_spawner",
-            cursor_offset = { x = 0, y = 180 },
-        },
-        {
-            url = "/logo_spawner1",
-            cursor_offset = { x = 0, y = 180 },
-        },
-        {
-            url = "/logo_spawner2",
-            cursor_offset = { x = 0, y = 180 },
-        },
+        { url = "/logo_spawner" },
+        { url = "/logo_spawner1" },
+        { url = "/logo_spawner2" },
     },
     field = {
         url = "/field",
@@ -47,6 +38,7 @@ return {
                 { x = 0, y = -1 },
                 { x = 1, y = -1 },
             },
+            cursor_offset = { x = 0, y = 180 },
         },
         {
             id = "L2",
@@ -57,6 +49,7 @@ return {
                 { x = 1, y = 0 },
                 { x = -1, y = -1 },
             },
+            cursor_offset = { x = 0, y = 180 },
         },
         {
             id = "L3",
@@ -67,6 +60,7 @@ return {
                 { x = 0, y = 0 },
                 { x = 0, y = -1 },
             },
+            cursor_offset = { x = 0, y = 180 },
         },
         {
             id = "L4",
@@ -77,6 +71,7 @@ return {
                 { x = 1, y = 0 },
                 { x = 1, y = 1 },
             },
+            cursor_offset = { x = 0, y = 180 },
         },
         {
             id = "I1",
@@ -87,6 +82,7 @@ return {
                 { x = 1, y = 0 },
                 { x = 2, y = 0 },
             },
+            cursor_offset = { x = 0, y = 180 },
         },
         {
             id = "I2",
@@ -97,6 +93,7 @@ return {
                 { x = 0, y = 1 },
                 { x = 0, y = 2 },
             },
+            cursor_offset = { x = 0, y = 180 },
         },
         {
             id = "F1",
@@ -107,6 +104,7 @@ return {
                 { x = -1, y = -1 },
                 { x = 0, y = -1 },
             },
+            cursor_offset = { x = 0, y = 180 },
         },
         {
             id = "F2",
@@ -117,6 +115,7 @@ return {
                 { x = 0, y = 0 },
                 { x = 1, y = 0 },
             },
+            cursor_offset = { x = 0, y = 180 },
         },
         {
             id = "F3",
@@ -127,6 +126,7 @@ return {
                 { x = 0, y = 0 },
                 { x = 0, y = -1 },
             },
+            cursor_offset = { x = 0, y = 180 },
         },
         {
             id = "F4",
@@ -137,6 +137,7 @@ return {
                 { x = 1, y = 0 },
                 { x = 1, y = -1 },
             },
+            cursor_offset = { x = 0, y = 180 },
         },
         {
             id = "Z1",
@@ -147,6 +148,7 @@ return {
                 { x = 0, y = 1 },
                 { x = 1, y = 1 },
             },
+            cursor_offset = { x = 0, y = 180 },
         },
         {
             id = "Z2",
@@ -157,6 +159,7 @@ return {
                 { x = -1, y = 0 },
                 { x = -1, y = 1 },
             },
+            cursor_offset = { x = 0, y = 180 },
         },
         {
             id = "S1",
@@ -167,6 +170,7 @@ return {
                 { x = -1, y = 1 },
                 { x = 0, y = 1 },
             },
+            cursor_offset = { x = 0, y = 180 },
         },
         {
             id = "S2",
@@ -177,6 +181,7 @@ return {
                 { x = 0, y = 0 },
                 { x = 0, y = 1 },
             },
+            cursor_offset = { x = 0, y = 180 },
         },
         {
             id = "/1",
@@ -187,6 +192,7 @@ return {
                 { x = -1, y = 1 },
                 { x = -2, y = 2 },
             },
+            cursor_offset = { x = 0, y = 270 },
         },
         {
             id = "/2",
@@ -197,6 +203,7 @@ return {
                 { x = 0, y = 0 },
                 { x = 1, y = 1 },
             },
+            cursor_offset = { x = 0, y = 270 },
         },
         {
             id = "O",
@@ -207,6 +214,7 @@ return {
                 { x = 0, y = 1 },
                 { x = 1, y = 1 },
             },
+            cursor_offset = { x = 0, y = 180 },
         },
         {
             id = "T1",
@@ -217,6 +225,7 @@ return {
                 { x = 1, y = 0 },
                 { x = 0, y = 1 },
             },
+            cursor_offset = { x = 0, y = 180 },
         },
         {
             id = "T2",
@@ -227,6 +236,7 @@ return {
                 { x = 1, y = 0 },
                 { x = 0, y = -1 },
             },
+            cursor_offset = { x = 0, y = 180 },
         },
         {
             id = "T3",
@@ -237,6 +247,7 @@ return {
                 { x = 1, y = 0 },
                 { x = 0, y = -1 },
             },
+            cursor_offset = { x = 0, y = 180 },
         },
         {
             id = "T4",
@@ -247,6 +258,7 @@ return {
                 { x = 0, y = 0 },
                 { x = 0, y = -1 },
             },
+            cursor_offset = { x = 0, y = 180 },
         },
     },
     rotations = {

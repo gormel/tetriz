@@ -24,13 +24,12 @@ local function update(chunk, ety_list, ety_c, dt)
 
         local id = evolved.get(entity, gcmp.GameobjectId)
         if go.exists(id) then
-            local spawner_cfg = evolved.get(entity, cmp.FigureSpawnerCfg)
             local pos = go.get_position(id)
 
             local in_drag = evolved.id()
             evolved.set(in_drag, gcmp.GameobjectCreate, { url = url, position = pos })
             evolved.set(in_drag, gocmp.SetLayer, cfg.layers.PLACING_TILE)
-            evolved.set(in_drag, dcmp.BeginDrag, { dx = spawner_cfg.cursor_offset.x, dy = spawner_cfg.cursor_offset.y, dz = pos.z })
+            evolved.set(in_drag, dcmp.BeginDrag, { dx = figure_cfg.cursor_offset.x, dy = figure_cfg.cursor_offset.y, dz = pos.z })
             evolved.set(in_drag, dcmp.Draggable, true)
             evolved.set(in_drag, cmp.AttachFigure, { cfg = figure_cfg, factory = cfg.field.tile_factory })
             evolved.set(in_drag, cmp.FigureSourceRef, entity)
