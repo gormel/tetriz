@@ -1,6 +1,7 @@
 local evolved = require "lib.evolved"
 local broadcast = require "ludobits.m.broadcast"
 local messages = require "cfg.messages"
+local score = require "services.score"
 local gcmp = require("ecs.features.gameobject_feature.components")
 local icmp = require("ecs.features.input_feature.components")
 local gpcmp=  require("ecs.features.gameplay_feature.components")
@@ -69,6 +70,12 @@ local function link_field_grid(path)
 end
 
 local function reset(self)
+	local _score = evolved.get(gpcmp.Score, gpcmp.Score)
+	if _score > 0 then
+		score.add(_score)
+		score.save()
+	end
+
 	evolved.set(self.field_entity, gpcmp.ClearField, true)
 	for _, spawner_entity in ipairs(self.figure_spawners) do
 		evolved.set(spawner_entity, gpcmp.RollFigure, true)
@@ -86,6 +93,7 @@ function init(self)
 	broadcast.register(messages.SET_ROTATOR_HIGHLIGHTED)
 	broadcast.register(messages.SET_ROTATOR_JIGGLE)
 
+	score.load()
 	self.systems = {}
 	
 	use_feature(self, require("ecs.features.gameobject_feature.feature").process)

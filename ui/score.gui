@@ -1,0 +1,105 @@
+script: "/ui/score.gui_script"
+fonts {
+  name: "gui"
+  font: "/assets/fonts/gui.font"
+}
+nodes {
+  position {
+    x: 320.0
+    y: 568.0
+  }
+  size {
+    x: 640.0
+    y: 1136.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "background"
+  inherit_alpha: true
+  alpha: 0.33
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 320.0
+    y: 568.0
+  }
+  size {
+    x: 400.0
+    y: 900.0
+  }
+  type: TYPE_BOX
+  id: "score_list"
+  inherit_alpha: true
+  alpha: 0.0
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    y: 450.0
+  }
+  size {
+    x: 400.0
+    y: 900.0
+  }
+  type: TYPE_BOX
+  id: "score_list_scroll"
+  pivot: PIVOT_N
+  parent: "score_list"
+  inherit_alpha: true
+  alpha: 0.0
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  size {
+    x: 400.0
+    y: 50.0
+  }
+  type: TYPE_BOX
+  id: "score_item"
+  pivot: PIVOT_N
+  parent: "score_list_scroll"
+  alpha: 0.0
+  size_mode: SIZE_MODE_AUTO
+  enabled: false
+}
+nodes {
+  position {
+    x: -150.0
+    y: -25.0
+  }
+  size {
+    x: 350.0
+    y: 50.0
+  }
+  type: TYPE_TEXT
+  text: "156321"
+  font: "gui"
+  id: "score_item_text"
+  pivot: PIVOT_W
+  parent: "score_item"
+  font_size: 40.0
+}
+nodes {
+  position {
+    x: -200.0
+    y: -25.0
+  }
+  size {
+    x: 400.0
+    y: 50.0
+  }
+  type: TYPE_TEXT
+  text: "156321"
+  font: "gui"
+  id: "score_index_text"
+  pivot: PIVOT_W
+  parent: "score_item"
+  font_size: 40.0
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT

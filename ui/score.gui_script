@@ -1,0 +1,76 @@
+local monarch = require "monarch.monarch"
+local messages = require "cfg.messages"
+local score = require "services.score"
+local druid = require "druid.druid"
+local dconst = require "druid.const"
+local broadcast = require "ludobits.m.broadcast"
+
+local SCHEME = {
+	BACKGROUND = "background",
+	SCORE_LIST = {
+        ROOT = "score_list",
+        SCROLL = "score_list_scroll",
+        ITEM_ROOT = "score_item",
+        ITEM_TEXT = "score_item_text",
+        INDEX_TEXT = "score_index_text",
+    },
+}
+
+---@class score_gui
+---@field druid druid.instance
+---@field score_item_prefab node
+
+local function on_close_click()
+    monarch.hide("score_popup")
+end
+
+---comment
+---@param self score_gui
+---@param data string
+---@param index number
+---@param data_list table
+local function create_score_item(self, data, index, data_list)
+    local tree = gui.clone_tree(self.score_item_prefab)
+    local root = tree[SCHEME.SCORE_LIST.ITEM_ROOT]
+    local text = tree[SCHEME.SCORE_LIST.ITEM_TEXT]
+    local idx_text = tree[SCHEME.SCORE_LIST.INDEX_TEXT]
+    gui.set_enabled(root, true)
+    self.druid:new_text(text, data, dconst.TEXT_ADJUST.NO_ADJUST)
+    self.druid:new_text(idx_text, tostring(index)..":", dconst.TEXT_ADJUST.NO_ADJUST)
+    return root
+end
+
+---comment
+---@param self score_gui
+function init(self)
+    msg.post(".", "acquire_input_focus")
+
+	self.druid = druid.new(self)
+    
+    self.score_item_prefab = gui.get_node(SCHEME.SCORE_LIST.ITEM_ROOT)
+    self.druid:new_button(gui.get_node(SCHEME.BACKGROUND), on_close_click)
+    local grid = self.druid:new_grid(gui.get_node(SCHEME.SCORE_LIST.SCROLL), self.score_item_prefab, 1)
+    local scroll = self.druid:new_scroll(gui.get_node(SCHEME.SCORE_LIST.ROOT), gui.get_node(SCHEME.SCORE_LIST.SCROLL))
+    local list = self.druid:new_data_list(scroll, grid, create_score_item)
+    if #score.values > 0 then
+        list:set_data(score.values)
+    else
+        list:set_data({"-----"})
+    end
+end
+
+function final(self)
+    self.druid:final()
+end
+
+function update(self, dt)
+    self.druid:update(dt)
+end
+
+function on_message(self, message_id, message, sender)
+    self.druid:on_message(message_id, message, sender)
+end
+
+function on_input(self, action_id, action)
+    return self.druid:on_input(action_id, action)
+end

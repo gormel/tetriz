@@ -1,3 +1,4 @@
+local monarch = require "monarch.monarch"
 local messages = require "cfg.messages"
 local druid = require "druid.druid"
 local dconst = require "druid.const"
@@ -12,11 +13,17 @@ local function on_refresh_click(self)
 	broadcast.send(messages.RESTART, {})
 end
 
+local function on_score_click(self)
+	monarch.show("score_popup")
+end
+
 function init(self)
+    msg.post(".", "acquire_input_focus")
 	self.druid = druid.new(self)
 
 	self.score_text = self.druid:new_text(SCHEME.SCORE_TEXT, "Score: 0", dconst.TEXT_ADJUST.NO_ADJUST)
 	self.druid:new_button(SCHEME.REFRESH_BTN, on_refresh_click)
+	self.druid:new_button(SCHEME.SCORE_TEXT, on_score_click)
 
 	broadcast.register(messages.SET_SCORE)
 end
@@ -50,10 +57,4 @@ end
 
 function on_input(self, action_id, action)
     return self.druid:on_input(action_id, action)
-end
-
-function on_reload(self)
-	-- Add reload-handling code here
-	-- Learn more: https://defold.com/manuals/hot-reload/
-	-- Remove this function if not needed
 end
